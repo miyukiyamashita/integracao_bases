@@ -1,0 +1,55 @@
+[
+  {
+    "id": "weak_single_initial_equal",
+    "left": "J. Silva",
+    "right": "J. Silva",
+    "expected_eligible": false,
+    "expected_strategy": "REJEITADO",
+    "expected_weight": 0.0,
+    "justification": "Dois nomes completos compostos apenas por uma inicial não são informativos."
+  },
+  {
+    "id": "weak_three_initials_equal",
+    "left": "J. A. B. Silva",
+    "right": "J. A. B. Silva",
+    "expected_eligible": false,
+    "expected_strategy": "REJEITADO",
+    "expected_weight": 0.0,
+    "justification": "A quantidade de iniciais não transforma a representação em nome completo forte."
+  },
+  {
+    "id": "full_to_partial_abbreviation",
+    "left": "João Antônio Silva",
+    "right": "João A. Silva",
+    "expected_eligible": true,
+    "expected_strategy": "abbreviation",
+    "expected_weight": 0.88,
+    "justification": "Nome completo informativo sustenta abreviação compatível."
+  },
+  {
+    "id": "conflicting_full_given_name",
+    "left": "João Antônio Silva",
+    "right": "José A. Silva",
+    "expected_eligible": false,
+    "expected_strategy": "REJEITADO",
+    "expected_conflict": "CONFLICTING_INITIALS",
+    "justification": "Nome dado completo conflitante não pode ser superado por inicial compartilhada."
+  },
+  {
+    "id": "surname_inversion",
+    "left": "Maria Eduarda Santos",
+    "right": "Santos, Maria Eduarda",
+    "expected_eligible": true,
+    "expected_strategy": "surname_inversion",
+    "expected_weight": 0.97,
+    "justification": "A vírgula fornece evidência estrutural de sobrenome-primeiro."
+  },
+  {
+    "id": "malformed_punctuation_only",
+    "left": ",",
+    "right": "Ana Silva",
+    "expected_eligible": false,
+    "expected_strategy": "REJEITADO",
+    "justification": "Pontuação sem tokens é representação ausente/malformada."
+  }
+]
